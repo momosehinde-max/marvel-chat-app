@@ -1,0 +1,17 @@
+@import url("./pelpul.css");
+
+.asept {
+  min-height: 38px;
+  padding: 0 14px;
+  color: var(--green-900);
+  background: linear-gradient(110deg, #e1fbf1, #e8f7fb);
+  border: 1px solid #cce9df;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.asept:hover {
+  color: #fff;
+  background: linear-gradient(110deg, var(--green-700), var(--mint));
+}

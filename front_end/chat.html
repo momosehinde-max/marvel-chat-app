@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvellous Chat | Conversation</title>
+  <link rel="stylesheet" href="./cssfol/app.css">
+  <link rel="stylesheet" href="./cssfol/chat.css">
+</head>
+<body>
+  <nav class="nav">
+    <button type="button" class="back" aria-label="Back to chats">&#8592;</button>
+    <div class="mede">
+      <div class="imge avatar" aria-hidden="true">M</div>
+      <p class="name" id="friendName">Conversation</p>
+    </div>
+    <div class="last">
+      <div class="cam">Video</div>
+      <div class="call">Call</div>
+    </div>
+  </nav>
+ <section class="messages" aria-label="Messages" aria-live="polite">
+</section>
+  <div class="dow">
+    <p class="plou" aria-hidden="true">+</p>
+    <input class="input" type="text" placeholder="Type a message" aria-label="Type a message">
+    <button type="button" class="send">
+      Send
+    </button>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./jsfol/avatar.js"></script>
+  <script src="./jsfol/chat.js"></script>
+</body>
+</html>

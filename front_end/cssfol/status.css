@@ -1,0 +1,309 @@
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  background: #101a17;
+}
+
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 10px max(16px, calc((100% - 960px) / 2));
+  color: #fff;
+  background: linear-gradient(110deg, #064c44, var(--green-900) 55%, var(--green-700));
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+}
+
+.nav #chat {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.nav #chat:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sta {
+  flex: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.gofile,
+#postStatus {
+  min-height: 40px;
+  padding: 0 15px;
+  color: #fff;
+  background: linear-gradient(110deg, var(--green-700), var(--mint));
+  border: 0;
+  border-radius: 11px;
+  font-weight: 700;
+}
+
+.gofile {
+  width: 40px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.gofile:hover,
+#postStatus:hover {
+  background: #20a889;
+}
+
+.status-page {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 16% 20%, rgba(0, 168, 132, 0.12), transparent 34%),
+    radial-gradient(ellipse at 84% 78%, rgba(82, 191, 208, 0.09), transparent 32%),
+    #101a17;
+}
+
+.status-viewer {
+  position: relative;
+  display: flex;
+  width: min(100%, 430px);
+  height: min(78vh, 760px);
+  min-height: 360px;
+  flex-direction: column;
+  overflow: hidden;
+  background: #17231f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.38);
+}
+
+.status-progress {
+  flex: 0 0 3px;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.status-progress-fill {
+  width: 0;
+  height: 100%;
+  background: #fff;
+}
+
+.status-header {
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  min-height: 66px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent);
+}
+
+.status-avatar {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.86);
+}
+
+.status-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.status-owner {
+  flex: 1;
+  min-width: 0;
+}
+
+.status-owner p {
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-owner time {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+}
+
+.status-count {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 168, 132, 0.08), transparent 55%),
+    #111b18;
+}
+
+#statusImage,
+#statusVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  background: #111b18;
+}
+
+#statusImage[hidden],
+#statusVideo[hidden],
+.preview[hidden],
+#photoPreview[hidden],
+#videoPreview[hidden],
+#postStatus[hidden] {
+  display: none;
+}
+
+.status-message {
+  max-width: 80%;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.status-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 44px;
+  height: 58px;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  font-size: 44px;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: background 150ms ease, opacity 150ms ease;
+}
+
+.status-arrow:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.status-arrow:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.status-previous {
+  left: 12px;
+}
+
+.status-next {
+  right: 12px;
+}
+
+.preview {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 56px 18px 24px;
+  background: rgba(7, 18, 15, 0.94);
+}
+
+.preview-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 0;
+  border-radius: 50%;
+  font-size: 27px;
+}
+
+#photoPreview,
+#videoPreview {
+  width: min(100%, 480px);
+  max-height: min(72vh, 720px);
+  object-fit: contain;
+  background: #050807;
+  border-radius: 14px;
+}
+
+.status-actions {
+  display: flex;
+  justify-content: center;
+}
+
+#postStatus {
+  min-width: 150px;
+}
+
+@media (max-width: 560px) {
+  .nav {
+    min-height: 60px;
+    padding: 8px 12px;
+  }
+
+  .status-page {
+    padding: 0;
+  }
+
+  .status-viewer {
+    width: 100%;
+    height: calc(100dvh - 60px);
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .status-arrow {
+    width: 40px;
+    height: 52px;
+  }
+}

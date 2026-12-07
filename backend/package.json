@@ -1,0 +1,25 @@
+{
+  "name": "microsoft-copilot-chat-files",
+  "version": "1.0.0",
+  "description": "",
+  "main": "saver.js",
+  "scripts": {
+    "start": "node saver.js",
+    "migrate:neon": "node scripts/migrate-mongo-to-neon.js",
+    "test": "node --test scripts/migrate-mongo-to-neon.test.js tests/postgres-controllers.test.js tests/database-initialization.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.1",
+    "multer": "^2.4.0",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.3"
+  }
+}

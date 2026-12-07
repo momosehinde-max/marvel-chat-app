@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvellous Chat | Updates</title>
+  <link rel="stylesheet" href="./cssfol/app.css">
+  <link rel="stylesheet" href="./cssfol/status.css">
+</head>
+<body>
+  <nav class="nav">
+    <button type="button" id="chat" aria-label="Back to chats">&#8592;</button>
+    <p class="sta">Updates</p>
+    <input type="file" id="statusFile" accept="image/*,video/*" hidden>
+    <button type="button" class="gofile" id="addStatus" aria-label="Add an update">+</button>
+  </nav>
+
+  <main class="status-page">
+    <section class="status-viewer" aria-label="Status viewer" aria-live="polite">
+      <div class="status-progress" aria-hidden="true">
+        <div class="status-progress-fill" id="statusProgress"></div>
+      </div>
+
+      <header class="status-header">
+        <div class="avatar status-avatar" id="statusAvatar" aria-hidden="true">U</div>
+        <div class="status-owner">
+          <p id="statusName">Updates</p>
+          <time id="statusTime"></time>
+        </div>
+        <p class="status-count" id="statusCount"></p>
+      </header>
+
+      <div class="status-stage">
+        <img id="statusImage" alt="Status update" hidden>
+        <video id="statusVideo" autoplay muted controls playsinline hidden></video>
+        <p class="status-message" id="statusMessage">Loading updates…</p>
+
+        <button type="button" class="status-arrow status-previous" id="previousStatus" aria-label="Previous update">&#8249;</button>
+        <button type="button" class="status-arrow status-next" id="nextStatus" aria-label="Next update">&#8250;</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="preview" id="statusPreview" hidden>
+    <button type="button" class="preview-close" id="cancelPreview" aria-label="Cancel update">×</button>
+    <img id="photoPreview" alt="Selected photo" hidden>
+    <video id="videoPreview" controls playsinline hidden></video>
+    <div class="status-actions">
+      <button type="button" id="postStatus" hidden>Post update</button>
+    </div>
+  </div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="./jsfol/avatar.js"></script>
+<script src="./jsfol/status.js"></script>
+
+</body>
+</html>

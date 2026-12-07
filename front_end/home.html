@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvellous Chat | Chats</title>
+  <link rel="stylesheet" href="./cssfol/app.css">
+  <link rel="stylesheet" href="./cssfol/home.css">
+</head>
+<body>
+  <nav class="tope">
+    <div class="brand">
+      <button type="button" class="profile-picture" id="profilePicture" aria-label="Change profile photo" title="Change profile photo">
+        <span class="brand-mark profile-avatar" id="profileAvatar" aria-hidden="true">MC</span>
+        <span class="profile-camera" aria-hidden="true">+</span>
+      </button>
+      <input type="file" id="profileImage" accept="image/*" hidden>
+      <div class="brand-copy">
+        <strong>Marvellous Chat</strong>
+        <small>Simple, private conversations</small>
+      </div>
+    </div>
+    <input type="search" placeholder="Search chats" aria-label="Search chats" class="input">
+    <button type="button" class="logout">Log out</button>
+  </nav>
+  <section class="section" aria-label="Chats">
+    <p class="empty-state">Loading your chats…</p>
+  </section>
+  <div class="dow">
+    <button type="button" class="imge active" aria-label="Chats" aria-current="page">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5a7.5 7.5 0 1 1 17-4Z"/>
+        <path d="M8 11h8M8 14h5"/>
+      </svg>
+    </button>
+    <button type="button" id="status" class="imge" aria-label="Status updates">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5.5"/>
+        <circle cx="12" cy="12" r="2"/>
+      </svg>
+    </button>
+    <button type="button" id="reqwest" class="imge" aria-label="Friend requests">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m15.5 15.5 5 5M8 10.5h5"/>
+      </svg>
+    </button>
+    <button type="button" id="pelpul" class="imge" aria-label="Find people">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="8" r="3.5"/>
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0M18 8v6m-3-3h6"/>
+      </svg>
+    </button>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./jsfol/avatar.js"></script>
+  <script src="./jsfol/home.js"></script>
+</body>
+</html>

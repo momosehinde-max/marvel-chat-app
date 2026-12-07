@@ -1,0 +1,18 @@
+# Environment variables and secrets
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Uploaded files
+backend/uploads/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  --green-900: #075e54;
+  --green-800: #008f72;
+  --green-700: #00a884;
+  --green-100: #e1fbf1;
+  --mint: #25d366;
+  --coral: #ff8066;
+  --sky: #52bfd0;
+  --ink: #1f2c33;
+  --muted: #667781;
+  --line: #e4efeb;
+  --surface: #ffffff;
+  --canvas: #ffffff;
+  --shadow: 0 14px 38px rgba(7, 94, 84, 0.13);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--canvas);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(0, 168, 132, 0.32);
+  outline-offset: 2px;
+}
+
+.input {
+  min-width: 0;
+  height: 42px;
+  padding: 0 16px;
+  color: var(--ink);
+  background: #f5f7f8;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.input::placeholder {
+  color: #86969e;
+}
+
+.input:focus {
+  background: var(--surface);
+  border-color: #9bd5c8;
+  box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.12);
+  outline: none;
+}
+
+.brand-mark,
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: #fff;
+  background: linear-gradient(145deg, var(--mint), var(--green-700) 55%, var(--green-900));
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.back {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--green-900);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.back:hover {
+  background: var(--green-100);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 32px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

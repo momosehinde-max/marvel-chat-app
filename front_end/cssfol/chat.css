@@ -1,0 +1,199 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #f5faf7;
+  background-image:
+    radial-gradient(circle at 22% 30%, rgba(0, 168, 132, 0.065) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 76% 68%, rgba(82, 191, 208, 0.07) 0 2px, transparent 2.5px);
+  background-size: 34px 34px, 48px 48px;
+}
+
+.nav {
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 10px max(16px, calc((100% - 960px) / 2));
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(29, 48, 53, 0.1);
+}
+
+.mede {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mede .avatar {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+}
+
+.mede .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.mede .name {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.last {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cam,
+.call {
+  display: grid;
+  min-height: 38px;
+  place-items: center;
+  padding: 0 12px;
+  color: var(--green-900);
+  background: var(--green-100);
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: 24px 24px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.my-message,
+.friend-message {
+  position: relative;
+  max-width: min(76%, 620px);
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 1px rgba(26, 44, 49, 0.08);
+}
+
+.my-message {
+  align-self: flex-end;
+  background: linear-gradient(125deg, #ddffdf, #d2f9ec);
+  border-radius: 14px 4px 14px 14px;
+}
+
+.friend-message {
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 4px 14px 14px 14px;
+}
+
+.dow {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: 12px 18px max(12px, env(safe-area-inset-bottom));
+  background: rgba(240, 242, 245, 0.94);
+}
+
+.plou {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  color: var(--green-800);
+  font-size: 28px;
+  font-weight: 300;
+}
+
+.dow .input {
+  flex: 1;
+  height: 46px;
+  background: #fff;
+  border-radius: 999px;
+}
+
+.send {
+  min-width: 72px;
+  height: 44px;
+  padding: 0 15px;
+  color: #fff;
+  background: var(--green-700);
+  border: 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.send:hover {
+  background: var(--green-900);
+}
+
+@media (max-width: 520px) {
+  .nav {
+    gap: 7px;
+    min-height: 64px;
+    padding: 8px 10px;
+  }
+
+  .last {
+    gap: 5px;
+  }
+
+  .cam,
+  .call {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .messages {
+    padding: 18px 12px;
+  }
+
+  .my-message,
+  .friend-message {
+    max-width: 86%;
+  }
+
+  .dow {
+    gap: 6px;
+    padding: 9px 10px max(9px, env(safe-area-inset-bottom));
+  }
+
+  .plou {
+    flex-basis: 30px;
+    width: 30px;
+  }
+
+  .send {
+    min-width: 62px;
+    padding: 0 12px;
+  }
+}
