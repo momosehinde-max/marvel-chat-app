@@ -1,3 +1,6 @@
+import { apiUrl } from './config.js';
+import { setAvatar } from './avatar.js';
+
 const token = localStorage.getItem('marv');
 const section = document.querySelector('.section');
 
@@ -51,7 +54,7 @@ function renderRequests(requests) {
 }
 
 async function loadRequests() {
-  const response = await fetch('/reqwest', {
+  const response = await fetch(apiUrl('/reqwest'), {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -70,7 +73,7 @@ async function acceptRequest(id, button) {
   button.textContent = 'Accepting…';
 
   try {
-    const response = await fetch(`/asept/${encodeURIComponent(id)}`, {
+    const response = await fetch(apiUrl(`/asept/${encodeURIComponent(id)}`), {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`

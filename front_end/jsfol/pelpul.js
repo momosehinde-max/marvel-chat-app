@@ -1,3 +1,6 @@
+import { SOCKET_URL, apiUrl } from './config.js';
+import { setAvatar } from './avatar.js';
+
 const token = localStorage.getItem('marv');
 const section = document.querySelector('.section');
 const currentUserId = localStorage.getItem('myId') || getUserIdFromToken();
@@ -106,7 +109,7 @@ function renderPeople(people) {
 }
 
 async function loadPeople() {
-  const response = await fetch('/user', {
+  const response = await fetch(apiUrl('/user'), {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -126,7 +129,7 @@ async function sendRequest(id, button) {
   button.textContent = 'Sending…';
 
   try {
-    const response = await fetch(`/request/${encodeURIComponent(id)}`, {
+    const response = await fetch(apiUrl(`/request/${encodeURIComponent(id)}`), {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`
@@ -164,7 +167,7 @@ loadPeople().catch((error) => {
   showMessage(error.message || 'Unable to load people. Please refresh and try again.');
 });
 
-const socket = io({
+const socket = io(SOCKET_URL, {
   auth: {
     token
   }

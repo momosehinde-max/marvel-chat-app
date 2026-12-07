@@ -1,4 +1,6 @@
-function setAvatar(element, name, imageUrl) {
+import { apiUrl } from './config.js';
+
+export function setAvatar(element, name, imageUrl) {
   const initial = (name || '?').trim().charAt(0).toUpperCase() || '?';
   element.replaceChildren();
 
@@ -8,7 +10,7 @@ function setAvatar(element, name, imageUrl) {
   }
 
   const image = document.createElement('img');
-  image.src = imageUrl;
+  image.src = apiUrl(imageUrl);
   image.alt = '';
   image.addEventListener('error', () => {
     element.replaceChildren();

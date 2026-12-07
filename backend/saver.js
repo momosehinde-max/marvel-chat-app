@@ -15,6 +15,17 @@ const routeb = require('./routh/frend');
 const routec = require('./routh/status');
 
 const app = express();
+
+const allowedOrigins = [
+  'http://localhost:3500',
+  'http://127.0.0.1:3500',
+  'https://YOUR-VERCEL-DOMAIN.vercel.app'
+];
+
+app.use(cors({
+  origin: allowedOrigins
+}));
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'front_end')));
 app.use('/uploads', express.static(uploadsDirectory));
@@ -26,7 +37,8 @@ app.use(routea, routeb, routec);
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: '*'
+    origin: allowedOrigins,
+    methods: ['GET', 'POST']
   }
 });
 

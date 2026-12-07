@@ -1,3 +1,6 @@
+import { SOCKET_URL, apiUrl } from './config.js';
+import { setAvatar } from './avatar.js';
+
 document.getElementById('chat').addEventListener('click', () => {
   document.location.href = 'home.html';
 });
@@ -86,11 +89,11 @@ function showStatus(index) {
   statusVideo.hidden = true;
 
   if (status.mediaType === 'image') {
-    statusImage.src = status.mediaUrl;
+    statusImage.src = apiUrl(status.mediaUrl);
     statusImage.alt = `${ownerName}'s status update`;
     statusImage.hidden = false;
   } else if (status.mediaType === 'video') {
-    statusVideo.src = status.mediaUrl;
+    statusVideo.src = apiUrl(status.mediaUrl);
     statusVideo.hidden = false;
     statusVideo.currentTime = 0;
     statusVideo.play().catch((error) => {
@@ -131,7 +134,7 @@ async function loadStatuses() {
   }
 
   try {
-    const response = await fetch('/statuses', {
+    const response = await fetch(apiUrl('/statuses'), {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -230,7 +233,7 @@ postStatusButton.addEventListener('click', async () => {
   formData.append('status', file);
 
   try {
-    const response = await fetch('/status', {
+    const response = await fetch(apiUrl('/status'), {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`
@@ -252,7 +255,7 @@ postStatusButton.addEventListener('click', async () => {
 });
 
 const token = localStorage.getItem('marv');
-const socket = io({
+const socket = io(SOCKET_URL, {
   auth: {
     token
   }

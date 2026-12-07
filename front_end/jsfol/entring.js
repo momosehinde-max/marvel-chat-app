@@ -1,4 +1,6 @@
 
+import { apiUrl } from './config.js';
+
 
 function singin() {
  let inputa = document.querySelector('.name');
@@ -13,7 +15,7 @@ function singin() {
 
  try{
 
- fetch('/register',{
+ fetch(apiUrl('/register'),{
   method:'POST',
   headers :{
     'Content-Type' : 'application/json'
@@ -62,7 +64,7 @@ function loginUser() {
 
  try{
 
- fetch('/login',{
+ fetch(apiUrl('/login'),{
   method:'POST',
   headers :{
     'Content-Type' : 'application/json'

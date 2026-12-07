@@ -41,10 +41,11 @@ function handleProfileUpload(req, res, next) {
   });
 }
 
-router.get('/'||'/index',(req,res) => {
+router.get(['/', '/index'], (req, res) => {
   res.sendFile(
-    path.join(__dirname,'..','..','front_end','entring.html'));
-})
+    path.join(__dirname, '..', '..', 'front_end', 'entring.html')
+  );
+});
 
 router.post('/register', sing.register);
 

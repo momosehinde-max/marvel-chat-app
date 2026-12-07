@@ -1,4 +1,7 @@
 
+import { SOCKET_URL, apiUrl } from './config.js';
+import { setAvatar } from './avatar.js';
+
 document.querySelector('.back')
 .addEventListener('click',() => {
   document.location.href='home.html'
@@ -24,7 +27,7 @@ let messages = document.querySelector('.messages');
 
 
 
-fetch(`/messages/${friendId}`, {
+fetch(apiUrl(`/messages/${friendId}`), {
   headers: {
     Authorization: `Bearer ${token}`
   }
@@ -51,7 +54,7 @@ fetch(`/messages/${friendId}`, {
 });
 
 
- const socket = io({
+ const socket = io(SOCKET_URL, {
 
 
   auth: {

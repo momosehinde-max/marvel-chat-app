@@ -1,3 +1,6 @@
+import { SOCKET_URL, apiUrl } from './config.js';
+import { setAvatar } from './avatar.js';
+
 const token = localStorage.getItem('marv');
 const profilePicture = document.getElementById('profilePicture');
 const profileImageInput = document.getElementById('profileImage');
@@ -30,7 +33,7 @@ async function loadProfile() {
     return;
   }
 
-  const response = await fetch('/profile', {
+  const response = await fetch(apiUrl('/profile'), {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -75,7 +78,7 @@ profileImageInput.addEventListener('change', async () => {
   profilePicture.disabled = true;
 
   try {
-    const response = await fetch('/profile/image', {
+    const response = await fetch(apiUrl('/profile/image'), {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`
@@ -137,7 +140,7 @@ function createFriendCard(friend) {
 }
 
 async function loadFriends() {
-  const response = await fetch('/friends', {
+  const response = await fetch(apiUrl('/friends'), {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -175,7 +178,7 @@ loadFriends().catch((error) => {
   friendsSection.appendChild(message);
 });
 
-const socket = io({
+const socket = io(SOCKET_URL, {
   auth: {
     token
   }
