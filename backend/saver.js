@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const { Server } = require('socket.io');
+const cors = require('cors');
 const http = require('http');
 const path = require('path');
 const crypto = require('crypto');
