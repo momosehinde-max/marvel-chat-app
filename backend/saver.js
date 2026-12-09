@@ -21,7 +21,7 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:3500',
   'http://127.0.0.1:3500',
-  'https://YOUR-VERCEL-DOMAIN.vercel.app'
+  'https://marvel-chat-app-frontend.vercel.app'
 ];
 
 app.use(cors({
@@ -207,3 +207,4 @@ startServer().catch(async (error) => {
   await pool.end();
   process.exitCode = 1;
 });
+
