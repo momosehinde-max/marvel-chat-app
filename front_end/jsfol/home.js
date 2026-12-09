@@ -5,7 +5,9 @@ const token = localStorage.getItem('marv');
 const profilePicture = document.getElementById('profilePicture');
 const profileImageInput = document.getElementById('profileImage');
 const profileAvatar = document.getElementById('profileAvatar');
+const homeUserName = document.getElementById('homeUserName');
 const friendsSection = document.querySelector('.section');
+const chatSearch = document.getElementById('chatSearch');
 let onlineUserIds = [];
 
 document.getElementById('status').addEventListener('click', () => {
@@ -45,6 +47,7 @@ async function loadProfile() {
   }
 
   setAvatar(profileAvatar, data.profile.name, data.profile.profileImage);
+  homeUserName.textContent = data.profile.name || 'Your account';
 }
 
 loadProfile().catch((error) => {
@@ -105,6 +108,7 @@ function createFriendCard(friend) {
   const card = document.createElement('div');
   card.className = 'cad';
   card.dataset.id = friend._id;
+  card.dataset.searchName = (friend.name || '').toLocaleLowerCase();
 
   const avatar = document.createElement('div');
   avatar.className = 'imge';
@@ -167,7 +171,36 @@ async function loadFriends() {
   });
 
   applyOnlineStatuses();
+  filterChats();
 }
+
+function filterChats() {
+  const query = chatSearch.value.trim().toLocaleLowerCase();
+  const cards = [...friendsSection.querySelectorAll('.cad')];
+  let visibleCount = 0;
+
+  cards.forEach((card) => {
+    const matches = card.dataset.searchName.includes(query);
+    card.hidden = !matches;
+    if (matches) {
+      visibleCount += 1;
+    }
+  });
+
+  let noResults = friendsSection.querySelector('.search-empty');
+  if (query && cards.length > 0 && visibleCount === 0) {
+    if (!noResults) {
+      noResults = document.createElement('p');
+      noResults.className = 'empty-state search-empty';
+      friendsSection.appendChild(noResults);
+    }
+    noResults.textContent = `No chats match "${chatSearch.value.trim()}".`;
+  } else if (noResults) {
+    noResults.remove();
+  }
+}
+
+chatSearch.addEventListener('input', filterChats);
 
 loadFriends().catch((error) => {
   console.error('Unable to load chats:', error);

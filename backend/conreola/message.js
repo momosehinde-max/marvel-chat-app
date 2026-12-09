@@ -16,6 +16,18 @@ async function getMessages(req, res) {
   });
 }
 
+async function deleteMessage(senderId, messageId) {
+  const result = await pool.query(
+    `DELETE FROM messages
+     WHERE id = $1 AND sender_id = $2
+     RETURNING id AS "_id", receiver_id AS receiver`,
+    [messageId, senderId]
+  );
+
+  return result.rows[0] || null;
+}
+
 module.exports = {
-  getMessages
+  getMessages,
+  deleteMessage
 };

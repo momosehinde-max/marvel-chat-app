@@ -11,6 +11,7 @@ const jwt = require('jsonwebtoken');
 const { pool, connectDatabase } = require('./db/pool');
 const { getJwtSecret } = require('./config');
 const uploadsDirectory = require('./uploads-directory');
+const messageController = require('./conreola/message');
 const routea = require('./routh/acunt');
 const routeb = require('./routh/frend');
 const routec = require('./routh/status');
@@ -119,6 +120,7 @@ io.on('connection', (socket) => {
       if (friendSockets) {
         friendSockets.forEach((friendSocket) => {
           friendSocket.emit('message', {
+            id: saved.rows[0]._id,
             senderId: socket.userId,
             message
           });
@@ -128,6 +130,47 @@ io.on('connection', (socket) => {
       console.error('Unable to save socket message:', error);
       if (typeof acknowledge === 'function') {
         acknowledge({ message: 'Message could not be saved.' });
+      }
+    }
+  });
+
+  socket.on('delete-message', async (data, acknowledge) => {
+    const messageId = data && data.messageId;
+
+    if (typeof messageId !== 'string' || !messageId) {
+      if (typeof acknowledge === 'function') {
+        acknowledge({ message: 'A message is required.' });
+      }
+      return;
+    }
+
+    try {
+      const deletedMessage = await messageController.deleteMessage(
+        socket.userId,
+        messageId
+      );
+
+      if (!deletedMessage) {
+        if (typeof acknowledge === 'function') {
+          acknowledge({ message: 'Message not found or cannot be deleted.' });
+        }
+        return;
+      }
+
+      if (typeof acknowledge === 'function') {
+        acknowledge({ message: 'Message deleted.', id: deletedMessage._id });
+      }
+
+      const friendSockets = users.get(deletedMessage.receiver);
+      if (friendSockets) {
+        friendSockets.forEach((friendSocket) => {
+          friendSocket.emit('message-deleted', { id: deletedMessage._id });
+        });
+      }
+    } catch (error) {
+      console.error('Unable to delete socket message:', error);
+      if (typeof acknowledge === 'function') {
+        acknowledge({ message: 'Message could not be deleted.' });
       }
     }
   });

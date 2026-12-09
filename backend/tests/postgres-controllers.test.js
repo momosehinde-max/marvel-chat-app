@@ -6,6 +6,7 @@ process.env.DATABASE_URL = 'postgres://test:test@localhost:5432/test';
 const { pool } = require('../db/pool');
 const friends = require('../conreola/frend');
 const messages = require('../conreola/message');
+const accounts = require('../conreola/singin');
 
 function responseRecorder() {
   return {
@@ -21,6 +22,48 @@ function responseRecorder() {
     }
   };
 }
+
+test('registration rejects a phone number that already has an account', async (t) => {
+  const statements = [];
+  let released = false;
+  const client = {
+    async query(sql, values) {
+      statements.push({ sql, values });
+      if (sql.includes('SELECT id FROM users')) {
+        return { rows: [{ id: 'existing-id' }] };
+      }
+      return { rows: [] };
+    },
+    release() {
+      released = true;
+    }
+  };
+  const originalConnect = pool.connect;
+  pool.connect = async () => client;
+  t.after(() => {
+    pool.connect = originalConnect;
+  });
+
+  const response = responseRecorder();
+  await accounts.register({
+    body: {
+      name: 'New User',
+      number: '5550100',
+      pine: 'password'
+    }
+  }, response);
+
+  assert.equal(response.statusCode, 409);
+  assert.equal(response.body.messages, 'This phone number already has an account.');
+  assert.deepEqual(statements.map(({ sql }) => sql), [
+    'BEGIN',
+    'SELECT pg_advisory_xact_lock(hashtext($1))',
+    'SELECT id FROM users WHERE number = $1 LIMIT 1',
+    'ROLLBACK'
+  ]);
+  assert.deepEqual(statements[1].values, ['5550100']);
+  assert.equal(released, true);
+});
 
 test('accepting a friend request uses one transaction and creates both friendship edges', async (t) => {
   const statements = [];
@@ -108,4 +151,22 @@ test('message history is parameterized and ordered oldest first', async (t) => {
   assert.deepEqual(captured.values, ['my-id', 'friend-id']);
   assert.match(captured.sql, /ORDER BY created_at ASC/);
   assert.deepEqual(response.body, { messages: [] });
+});
+
+test('message deletion is restricted to the sending account', async (t) => {
+  const originalQuery = pool.query;
+  let captured;
+  pool.query = async (sql, values) => {
+    captured = { sql, values };
+    return { rows: [{ _id: 'message-id', receiver: 'friend-id' }] };
+  };
+  t.after(() => {
+    pool.query = originalQuery;
+  });
+
+  const deleted = await messages.deleteMessage('my-id', 'message-id');
+
+  assert.deepEqual(captured.values, ['message-id', 'my-id']);
+  assert.match(captured.sql, /WHERE id = \$1 AND sender_id = \$2/);
+  assert.deepEqual(deleted, { _id: 'message-id', receiver: 'friend-id' });
 });

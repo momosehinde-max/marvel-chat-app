@@ -15,13 +15,16 @@
         <span class="profile-camera" aria-hidden="true">+</span>
       </button>
       <input type="file" id="profileImage" accept="image/*" hidden>
-      <div class="brand-copy">
-        <strong>Marvellous Chat</strong>
-        <small>Simple, private conversations</small>
-      </div>
+      <strong class="home-user-name" id="homeUserName">Loading profile…</strong>
     </div>
-    <input type="search" placeholder="Search chats" aria-label="Search chats" class="input">
-    <button type="button" class="logout">Log out</button>
+    <div class="brand-copy">
+      <strong>Marvellous Chat</strong>
+      <small>Simple, private conversations</small>
+    </div>
+    <div class="header-actions">
+      <input type="search" id="chatSearch" placeholder="Search chats" aria-label="Search chats" class="input">
+      <button type="button" class="logout">Log out</button>
+    </div>
   </nav>
   <section class="section" aria-label="Chats">
     <p class="empty-state">Loading your chats…</p>

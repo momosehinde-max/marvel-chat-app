@@ -53,25 +53,6 @@ body {
   white-space: nowrap;
 }
 
-.last {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cam,
-.call {
-  display: grid;
-  min-height: 38px;
-  place-items: center;
-  padding: 0 12px;
-  color: var(--green-900);
-  background: var(--green-100);
-  border-radius: 11px;
-  font-size: 12px;
-  font-weight: 650;
-}
-
 .messages {
   display: flex;
   flex: 1;
@@ -107,6 +88,44 @@ body {
   align-self: flex-start;
   background: #fff;
   border-radius: 4px 14px 14px 14px;
+}
+
+.message-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(31, 77, 65, 0.16);
+}
+
+.message-actions[hidden] {
+  display: none;
+}
+
+.message-actions button {
+  padding: 5px 9px;
+  color: var(--green-900);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.message-actions .delete-message {
+  color: #b42318;
+}
+
+.chat-notice {
+  flex: 0 0 auto;
+  width: min(100% - 32px, 960px);
+  margin: 8px auto 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.chat-notice[hidden] {
+  display: none;
 }
 
 .dow {
@@ -160,17 +179,6 @@ body {
     gap: 7px;
     min-height: 64px;
     padding: 8px 10px;
-  }
-
-  .last {
-    gap: 5px;
-  }
-
-  .cam,
-  .call {
-    min-height: 34px;
-    padding: 0 8px;
-    font-size: 10px;
   }
 
   .messages {

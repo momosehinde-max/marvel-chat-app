@@ -1,101 +1,106 @@
 
 import { apiUrl } from './config.js';
 
+function showMessage(element, message, isError = false) {
+  element.textContent = message;
+  element.classList.toggle('error', isError);
+}
 
-function singin() {
- let inputa = document.querySelector('.name');
+async function singin() {
+  const inputa = document.querySelector('.name');
+  const inputb = document.querySelector('.number');
+  const inputc = document.querySelector('.pine');
+  const message = inputa.closest('.all').querySelector('.form-message');
 
- let inputb = document.querySelector('.number');
+  showMessage(message, '');
 
- let inputc = document.querySelector('.pine');
+  try {
+    const response = await fetch(apiUrl('/register'), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: inputa.value,
+        number: inputb.value,
+        pine: inputc.value
+      })
+    });
+    const result = await response.json();
 
- let name = inputa.value;
- let number = inputb.value;
- let pine = inputc.value;
+    if (!response.ok || !result.token) {
+      showMessage(
+        message,
+        result.messages || result.message || 'Unable to create your account.',
+        true
+      );
+      return;
+    }
 
- try{
+    showMessage(message, result.messages || 'Account created successfully.');
+    localStorage.setItem('marv', result.token);
+    localStorage.setItem('myId', result.id);
+    inputa.value = '';
+    inputb.value = '';
+    inputc.value = '';
+    setTimeout(() => {
+      document.location.href = './home.html';
+    }, 1000);
+  } catch (error) {
+    console.error(error);
+    showMessage(message, 'Unable to reach the server. Please try again.', true);
+  }
+}
 
- fetch(apiUrl('/register'),{
-  method:'POST',
-  headers :{
-    'Content-Type' : 'application/json'
-  },
-  body:JSON.stringify({
-    name,
-    number,
-    pine
-  })
- }).then(marv => marv.json())
- .then(resp =>{
-  const marve = resp.token;
-
- if(marve){
- localStorage.setItem('marv',marve);
- localStorage.setItem('myId', resp.id);
- document.location.href='./home.html'
- };
-
- });
-} catch(error){
-  console.error(error);
-};
-
- inputa.value ='';
- inputb.value ='';
- inputc.value ='';
-
- 
-};
 document.querySelector('.sing')
 .addEventListener('click',()=>{
   singin();
 })
 
 
+async function loginUser() {
+  const inputb = document.querySelector('.nuamberb');
+  const inputc = document.querySelector('.pineb');
+  const message = inputb.closest('.all').querySelector('.form-message');
 
-function loginUser() {
+  showMessage(message, '');
 
- let inputb = document.querySelector('.nuamberb');
+  try {
+    const response = await fetch(apiUrl('/login'), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        number: inputb.value,
+        pine: inputc.value
+      })
+    });
+    const result = await response.json();
 
- let inputc = document.querySelector('.pineb');
+    if (!response.ok || !result.token) {
+      showMessage(
+        message,
+        result.messages || result.message || 'Unable to log in.',
+        true
+      );
+      return;
+    }
 
- let number = inputb.value;
- let pine = inputc.value;
+    showMessage(message, result.messages || 'Logged in successfully.');
+    localStorage.setItem('marv', result.token);
+    localStorage.setItem('myId', result.id);
+    inputb.value = '';
+    inputc.value = '';
+    setTimeout(() => {
+      document.location.href = './home.html';
+    }, 1000);
+  } catch (error) {
+    console.error(error);
+    showMessage(message, 'Unable to reach the server. Please try again.', true);
+  }
+}
 
- try{
-
- fetch(apiUrl('/login'),{
-  method:'POST',
-  headers :{
-    'Content-Type' : 'application/json'
-  },
-  body:JSON.stringify({
-    number,
-    pine
-  })
- }).then(marv => marv.json())
- .then(resp =>{
-
-  const marve = resp.token;
-
- if(marve){
-localStorage.setItem('marv',marve);
-
-localStorage.setItem('myId', resp.id);
-
- document.location.href='./home.html'
- };
-
- });
-} catch(error){
-  console.error(error);
-};
-
- inputb.value ='';
- inputc.value ='';
-
- 
-};
 document.querySelector('.singb')
 .addEventListener('click',()=>{
   loginUser();

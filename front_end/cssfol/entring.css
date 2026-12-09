@@ -96,6 +96,17 @@ nav {
   transform: translateY(-1px);
 }
 
+.form-message {
+  min-height: 1.25em;
+  margin: 14px 0 0;
+  color: var(--green-900);
+  font-size: 14px;
+}
+
+.form-message.error {
+  color: #b42318;
+}
+
 @media (max-width: 640px) {
   body {
     background:
