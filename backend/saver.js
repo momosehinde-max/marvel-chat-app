@@ -24,9 +24,21 @@ const allowedOrigins = [
   'https://marvel-chat-app-frontend.vercel.app'
 ];
 
-app.use(cors({
-  origin: allowedOrigins
-}));
+const corsOptions = {
+  origin: (origin, callback) => {
+    console.log('CORS request from:', origin);
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, false);
+    }
+  },
+  methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
+
+app.use(cors(corsOptions));
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'front_end')));
@@ -38,10 +50,7 @@ app.use(routea, routeb, routec);
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: {
-    origin: allowedOrigins,
-    methods: ['GET', 'POST']
-  }
+  cors: corsOptions
 });
 
 const users = new Map();
