@@ -1,6 +1,6 @@
 const API_URL = window.location.hostname === 'localhost'
   ? 'http://localhost:3500'
-  : 'https://YOUR-RENDER-BACKEND.onrender.com';
+  : 'https://marvel-chat-app.onrender.com';
 
 export const SOCKET_URL = API_URL;
 
