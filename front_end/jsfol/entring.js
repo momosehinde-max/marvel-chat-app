@@ -95,6 +95,8 @@ async function loginUser() {
     setTimeout(() => {
       document.location.href = './home.html';
     }, 1000);
+
+
   } catch (error) {
     console.error(error);
     showMessage(message, 'Unable to reach the server. Please try again.', true);
